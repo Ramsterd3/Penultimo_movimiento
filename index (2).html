@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Amor Más Grande</title>
+    <style>
+        :root {
+            --color-primary: #e91e63;
+            --color-bg: #fce4ec;
+            --color-text: #333;
+            --color-white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffe0ec 0%, #fce4ec 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--color-white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--color-primary);
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn:hover {
+            background: #c2185b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .content {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-section {
+            margin: 20px 0;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            max-height: 400px;
+        }
+
+        .music-section {
+            margin: 20px 0;
+        }
+
+        audio {
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .poem-section {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid var(--color-primary);
+        }
+
+        .poem-section p {
+            color: var(--color-text);
+            font-size: 16px;
+            line-height: 1.8;
+            font-style: italic;
+            margin: 10px 0;
+        }
+
+        .poem-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            background: #999;
+            margin-top: 20px;
+            padding: 10px 30px;
+            font-size: 14px;
+        }
+
+        .close-btn:hover {
+            background: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💝 Para Alice Hanna el amor más grande de mi vida 💝</h1>
+        <button class="btn" onclick="mostrarContenido()">Haz clic aquí</button>
+
+        <div class="content" id="content">
+
+            <div class="image-section">
+                <img src="photo_2025-11-24_22-34-47.jpg" alt="Foto especial">
+            </div>
+
+            <div class="music-section">
+                <p><strong>Te dije que no pare de escuchar esta canción?</strong></p>
+                <audio controls>
+                    <source src="MILO J - M.A.I (Video Oficial).mp3" type="audio/mpeg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+            </div>
+
+            <!-- SECCIÓN DE POEMA -->
+            <!-- Reemplaza el texto entre las etiquetas <p> con tu poema -->
+            <div class="poem-section">
+                <div class="poem-title">Un Poema Especial Para Ti</div>
+                <p>
+                    Te esperaré siempre, aunque duela este lugar,<br>
+                    donde tu ausencia quema y no me deja respirar.<br>
+                    En este pequeño espacio vive todo mi querer,<br>
+                    ardiendo en la esperanza de volverte a ver.
+                </p>
+            </div>
+
+            <button class="btn close-btn" onclick="ocultarContenido()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        function mostrarContenido() {
+            const content = document.getElementById('content');
+            content.classList.add('show');
+        }
+
+        function ocultarContenido() {
+            const content = document.getElementById('content');
+            content.classList.remove('show');
+        }
+    </script>
+</body>
+</html>
